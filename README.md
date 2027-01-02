@@ -7,6 +7,9 @@ A free pixel art soccer game you play in your browser. No download and no email:
 - A ten-chapter career story
 - World Cup, knock-out cup and seasons with three divisions
 - Six boss teams with special powers
-- Skill moves, super shots, free kicks and penalties
+- Sixteen clubs, each with its own style of play and a star player
+- Skill moves, through balls, super shots, free kicks and penalties
+- A short lesson for new players
+- Can be installed like an app, and works offline
 - Two players on one keyboard
 - Works on computers, phones and tablets

@@ -1,0 +1,34 @@
+{
+ "name": "Toe Punt Retro Soccer",
+ "short_name": "Toe Punt",
+ "description": "A free retro pixel art soccer game. Career, seasons, World Cup, bosses and street soccer. No download needed.",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#24163a",
+ "theme_color": "#24163a",
+ "categories": [
+  "games",
+  "sports"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
