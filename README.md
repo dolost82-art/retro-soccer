@@ -1,6 +1,6 @@
 # Toe Punt Retro Soccer
 
-A free pixel art soccer game you play in your browser. No download and no account.
+A free pixel art soccer game you play in your browser. No download and no email: just pick a username. Your player is saved on your own device.
 
 **[Play Toe Punt Retro Soccer](https://dolost82-art.github.io/retro-soccer/)**
 

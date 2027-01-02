@@ -249,6 +249,13 @@ fieldset input:focus-visible+span{outline:3px solid #fff}
 #strb .bc canvas{width:70px!important;height:60px!important}#ms span{text-align:center!important;font-weight:700!important;color:inherit!important}#ms span:nth-child(4n+2){font-weight:400!important;color:var(--dim)!important}#stc{image-rendering:auto}
 @media(max-width:640px){.bnr{aspect-ratio:4/1;object-fit:cover;margin-bottom:8px}#intro .lin{height:25vh!important}#osc{margin-bottom:4px}}
 @media(max-height:480px){.bnr{display:none}#osc{display:none}#intro div{padding-top:5vh!important}}
+/* ---------- Version 23: log in ---------- */
+#acc{z-index:6;background:#24163ad9}#acc .box{width:min(460px,100%);padding:22px clamp(16px,4vw,28px)}#accv h2{margin:0 0 6px;padding:0;overflow-wrap:anywhere}#accv .hint{margin:0 0 12px;padding:0;font-size:17px;line-height:1.35;color:var(--dim)}#accv .t{display:block}#accv form .tx{margin-bottom:12px}#accv textarea.tx{height:auto;padding:10px 12px;font-size:16px;line-height:1.3;resize:none;word-break:break-all}
+#accm{margin:0;color:#ffb3a3;font-weight:600;line-height:1.3}#accm.ok{color:#8fe07a}#accm:not(:empty){margin-bottom:6px}#accv .big2{min-height:54px;font-size:20px;margin:8px 0 10px}#accv button:disabled{opacity:.6}
+.accl{display:flex;flex-wrap:wrap;gap:8px}.accl button{flex:1 1 150px;min-height:46px;padding:4px 12px;background:var(--plum);font-weight:600}.accl .wd{grid-column:1/-1}.accl.col{margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.accs{display:grid;gap:8px;margin:8px 0 12px}.accs button{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;padding:8px 14px;background:var(--plum);text-align:left}.accs canvas,.accme canvas{width:42px;height:45px}.accs b,.accs i{display:block;font-style:normal;line-height:1.2;overflow-wrap:anywhere}.accs b{font-size:20px;color:var(--sun)}.accs i{font-size:16px;color:var(--dim)}.accs em{font-style:normal;font-size:15px;color:var(--dim)}
+.accme{display:flex;gap:14px;align-items:center;background:var(--plum);padding:12px 14px;margin:6px 0 12px}.accme p{margin:0;line-height:1.3}.accme b,.accme span{display:block}.accme b{font-size:20px}.accme span{color:var(--dim)}.accr{font-size:44px;font-weight:700;text-align:center;color:var(--sun);background:var(--plum);padding:14px 0;user-select:text;-webkit-user-select:text}
+#acc .go.go{position:static;padding:0}#accb{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:var(--ink);font-weight:600;color:var(--cream)}#accb canvas{width:26px;height:28px}@media(max-width:560px){#shelf{order:1}#ver,#accb{padding:0 12px!important}#ver span{display:none}}#intro .un{font-style:normal;color:var(--cream);opacity:.85;position:relative}
 /* ---------- Version 13: one tidy layout ---------- */
 #topb{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin-bottom:14px}#ver.new,#ver{margin:0}#shelf{margin:0;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:4px 14px;background:var(--ink);color:var(--dim)}#shelf span{display:flex;align-items:center;gap:4px}#shelf canvas{width:32px;height:32px;image-rendering:pixelated}#shelf b{font-size:20px;color:var(--sun)}
 .tiles{padding-bottom:4px}.grpm{padding:10px clamp(14px,3vw,24px) 0}.grpm h3,#chs h3{margin:0 0 6px;font-size:17px;line-height:1.3;color:var(--sun);font-weight:600}.grpm:last-child{padding-bottom:18px}
@@ -274,7 +281,7 @@ fieldset input:focus-visible+span{outline:3px solid #fff}
 <div id="bub" role="status" hidden></div>
 <div class="ov" id="menu"><div class="in">
   <h1><small>Toe Punt</small> Retro Soccer</h1>
-  <div id="topb"><button id="ver">Version 22<span> What's new</span></button><button id="shelf"></button></div>
+  <div id="topb"><button id="ver">Version 23<span> What's new</span></button><button id="shelf"></button><button id="accb" hidden><canvas width="15" height="16"></canvas><span id="accn"></span></button></div>
   <div class="box"><div id="mg"><div id="ml">
     <div id="vs"></div>
     <div class="opt">
@@ -291,6 +298,7 @@ fieldset input:focus-visible+span{outline:3px solid #fff}
     <div class="how" id="howw" hidden><div id="how"></div></div>
   </div>
 </div></div>
+<div class="ov" id="acc" hidden><div class="box" role="dialog" aria-label="Your player"><div id="accv"></div></div></div>
 <div class="ov" id="over" hidden><div class="box" id="panel" role="dialog" aria-label="Match">
   <canvas id="cup" width="24" height="24" hidden></canvas>
   <h2 id="ph"></h2><canvas id="osc" width="640" height="150" aria-hidden="true" hidden></canvas><div class="big" id="ps"></div><div id="moq"></div><div id="goals"><div></div><div></div></div><div class="txt" id="pt"></div><div id="ms"></div><div id="gain"></div><div id="emp" class="emo" hidden></div>
@@ -369,7 +377,8 @@ fieldset input:focus-visible+span{outline:3px solid #fff}
 
 <script>
 /* ---------- Versions: newest first. Bump VER and add an entry with each update ---------- */
-const VER=22,NEWS=[
+const VER=23,NEWS=[
+ [23,'Your own log in',['Choose a username the first time you play','Everyone on the same device gets their own team, level, trophies and settings','Add a password if you want, with a rescue code in case you forget it','Log out and switch players from the button at the top of the menu','Take your player to another phone or computer with a code','Online friends see your username before kick-off']],
  [22,'Detail everywhere',['Both teams walk out in front of their fans before kick-off','Every mode has its own little moving scene at the top','Street cages have real floors, fences and a world around them, from a busy subway to a spooky graveyard','Badges have metal rims and raised pictures, and menu icons have their own colors','Story faces, bosses, mascots and trophies are drawn in far more detail','The locker room has lamps, a tactics board and a clock that tells the real time','The winners celebrate on the result screen, and the stats have bars']],
  [21,'The kit studio',['Draw your own shirt, dot by dot, front and back. Your team wears it in every match','Pens, fill, mirror, 12 stickers and 16 paints, or start from a pattern and change it','Three kits for your team: home, away and third. Auto changes kit when the other team looks too much like you','106 shirt patterns and 60 ready-made kits','Sharper shirts, with your badge, a sponsor on the chest, names and four number styles','Press Show it off for the big kit reveal','Kit codes: send your kit to a friend, or wear theirs']],
  [20,'The kit update',['60 shirt patterns instead of 12, from tartan and tiger to a tuxedo and a watermelon','30 ready-made kits. Press one and your whole team wears it','A new detail color, so a shirt can have three colors','Choose your collar, sleeves, shorts and socks, with long sleeves and roll necks too','A new kit screen with a big preview of the front, the back and your players','Save six outfits instead of three','Fourteen clubs have new kits as well']],
@@ -421,20 +430,29 @@ const ROUNDS=['Quarter-final','Semi-final','Final'];
 
 const $=i=>document.getElementById(i),rnd=(a=1,b=0)=>b+Math.random()*(a-b),cl=(v,a,b)=>v<a?a:v>b?b:v,hyp=Math.hypot;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* ---------- Players: every username has its own save on this device. Nothing is sent anywhere ---------- */
+const ACK='toepunt-accounts',accRead=()=>{try{const o=JSON.parse(localStorage.getItem(ACK))||{};return{me:o.me||null,l:Array.isArray(o.l)?o.l.filter(a=>a&&a.id&&a.u):[]}}catch(e){return{me:null,l:[]}}};
+const accWrite=o=>{try{localStorage.setItem(ACK,JSON.stringify(o));return true}catch(e){return false}},accSfx=id=>id=='a0'?'':'@'+id;
+let ACC=(()=>{const o=accRead();return o.l.find(a=>a.id==o.me)||null})(),accHop=false;
+let SFX=ACC?accSfx(ACC.id):accRead().l.some(a=>a.id=='a0')?'@none':''; // the first player keeps saves made before log in existed
+const LS={get:k=>localStorage.getItem(k+SFX),set(k,v){if(ACC&&!accHop)localStorage.setItem(k+SFX,v)},del(k){if(ACC&&!accHop)localStorage.removeItem(k+SFX)}};
+const SAVES=['toepunt','retrosoccer-team','retrosoccer-cup','retrosoccer-season','toepunt-clips','toepunt-owner'];
+
 let opt={me:0,op:1,d:1,l:3,mute:false};
-try{Object.assign(opt,JSON.parse(localStorage.getItem('toepunt')||'{}'))}catch(e){}
+try{Object.assign(opt,JSON.parse(LS.get('toepunt')||'{}'))}catch(e){}
 const base=TEAMS[opt.me]||TEAMS[0];
 const MY={n:'My Team',a:base.a,b:base.b,p:base.p,bt:'#1c1130',pat:'stripes',hs:'short',hc:'',sk:'',xp:0,v:4,k:4,t:4,g:4,d:4,m:4,q:['Ace','Dash','Rocket','Turbo','Star']};
-try{Object.assign(MY,JSON.parse(localStorage.getItem('retrosoccer-team')||'{}'))}catch(e){}
+const MY0={...MY};
+try{Object.assign(MY,JSON.parse(LS.get('retrosoccer-team')||'{}'))}catch(e){}
 const ME=6;TEAMS.push(MY);for(const[n,s,a,b,p,c,[v,k,t],pat,cel,q]of MORE)TEAMS.push({n,s,a,b,p,c,v,k,t,pat,cel,q:q.split(' ')});
-const saveMy=()=>{try{localStorage.setItem('retrosoccer-team',JSON.stringify(MY))}catch(e){}};
+const saveMy=()=>{try{LS.set('retrosoccer-team',JSON.stringify(MY))}catch(e){}};
 const TWO0=[{up:['KeyW',''],down:['KeyS',''],left:['KeyA',''],right:['KeyD',''],pass:['KeyF',''],shoot:['KeyG',''],skill:['KeyH',''],sprint:['KeyR','']},{up:['ArrowUp',''],down:['ArrowDown',''],left:['ArrowLeft',''],right:['ArrowRight',''],pass:['Comma','Numpad1'],shoot:['Period','Numpad2'],skill:['Slash','Numpad3'],sprint:['ShiftRight','Numpad0']}];
 opt.two=TWO0.map((K,i)=>Object.fromEntries(Object.entries(K).map(([k,v])=>[k,[...(opt.two?.[i]?.[k]||v)]])));
 opt.keys=Object.fromEntries(Object.entries(KEYS0).map(([k,v])=>[k,[...(opt.keys?.[k]||v)]]));
 MY.m=Math.max(1,Math.min(15,Math.round(+MY.m)||4));TEAMS.forEach((T,i)=>{if(i!=ME)T.m=[4,5,3,6,4,5,7][i%7]});
 const level=()=>1+Math.floor(MY.xp/XP.level),free=()=>(level()-1)*XP.points+(MY.gift||0)-STATS.reduce((n,q)=>n+MY[q[0]]-4,0); // gift: points handed out by the control panel
 const OPP0=TEAMS.map(T=>STATS.map(([k])=>T[k]||4));TEAMS.forEach((T,i)=>i!=ME&&STATS.forEach(([k],j)=>T[k]=opt.opp?.[i]?.[j]??OPP0[i][j]));
-const save=()=>{try{localStorage.setItem('toepunt',JSON.stringify(opt))}catch(e){}};
+const save=()=>{try{LS.set('toepunt',JSON.stringify(opt))}catch(e){}};
 
 /* ---------- Sprites ---------- */
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -873,7 +891,7 @@ const rematch=()=>{net.m++;start(net.a??ME,net.b??opt.op,co?opt.d:1)};
 const OPPS=TEAMS.map((_,i)=>i).filter(i=>i!=ME),shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--)|0;[a[i],a[j]]=[a[j],a[i]]}return a},pairs=l=>l.reduce((r,x,i)=>(i%2?r[r.length-1].b=x:r.push({a:x,b:0,s:null,w:-1}),r),[]);
 const FIX=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]],cupName=()=>league()?DIV[cup.div]:cup.kind=='world'?'World Cup':'knock-out cup';
 const RN={8:'Round of 16',4:'Quarter-final',2:'Semi-final',1:'Final'},round=()=>cup.rounds[cup.rounds.length-1],cupStage=()=>league()?'Match '+Math.min(7,cup.md+1)+' of 7':cup.ko?RN[round().length]:'Group match '+(cup.md+1);
-const savedCup=()=>{try{const c=JSON.parse(localStorage.getItem('retrosoccer-cup'));return c&&!c.out&&!c.won?c:null}catch(e){return null}},saveCup=()=>{try{localStorage.setItem(league()?'retrosoccer-season':'retrosoccer-cup',JSON.stringify(cup))}catch(e){}},savedSeason=()=>{try{const c=JSON.parse(localStorage.getItem('retrosoccer-season'));return c&&c.kind=='league'&&!c.out&&!c.won?c:null}catch(e){return null}};
+const savedCup=()=>{try{const c=JSON.parse(LS.get('retrosoccer-cup'));return c&&!c.out&&!c.won?c:null}catch(e){return null}},saveCup=()=>{try{LS.set(league()?'retrosoccer-season':'retrosoccer-cup',JSON.stringify(cup))}catch(e){}},savedSeason=()=>{try{const c=JSON.parse(LS.get('retrosoccer-season'));return c&&c.kind=='league'&&!c.out&&!c.won?c:null}catch(e){return null}};
 function newCup(kind){if(kind=='league')return newSeason();const o=shuf(OPPS).slice(0,15);cup={kind,ko:kind=='ko',md:0,rounds:[],groups:[],tbl:{}};
  if(cup.ko)cup.rounds=[pairs([ME,...o])];else{cup.groups=[0,1,2,3].map(g=>g?o.slice(g*4-1,g*4+3):[ME,...o.slice(0,3)]);for(const i of[ME,...o])cup.tbl[i]={p:0,w:0,d:0,l:0,f:0,a:0,n:0}}saveCup()}
 const power=i=>STATS.slice(0,4).reduce((n,[k])=>n+(TEAMS[i][k]||4),0)/4,sim=(a,b)=>[a,b].map((x,j)=>{const m=1.35+(power(x)-power(j?a:b))*.35;let n=0;for(let k=0;k<7;k++)if(rnd()<m/7)n++;return n});
@@ -927,7 +945,7 @@ const nBoss=()=>BOSS.filter(b=>beaten(b.id)).length;
 const tileT=(i,t,q)=>{$(i).lastChild.innerHTML=t+(q?`<small>${q}</small>`:'')};
 function shelf(){const R=REC();const l=[['gold',R.wc,'World Cup'],['silver',R.c,'Knock-out cup'],['league',R.lg,'League title'],['career',R.cr||0,'Career medal'],['street',R.st||0,'Street crown'],['boss',nBoss(),'Boss skull']].filter(q=>q[1]);$('shelf').innerHTML=l.length?l.map(([k,n,t])=>`<span title="${n} ${t}${n>1?'s':''}"><canvas width="24" height="24" data-t="${k}"></canvas><b>${n}</b></span>`).join(''):'No trophies yet';$('shelf').setAttribute('aria-label','Trophies: '+(l.map(([,n,t])=>n+' '+t+(n>1?'s':'')).join(', ')||'none yet'));paint($('shelf'))}
 
-function clubs(){$('vs').innerHTML=[ME,opt.op].map((k,i)=>{const T=TEAMS[k];return`<div class="club" style="background:${i?T.c:mix(T.a,'#24163a',.5)}"><span class="lab">${crestTag(k)}${i?'Opponent':'Level '+level()}</span>${i?'<button class="ar" data-d="-1" id="opp" aria-label="Previous club">&lt;</button>':''}<canvas width="14" height="17" id="c${i}"></canvas>${i?'<button class="ar" data-d="1" id="opn" aria-label="Next club">&gt;</button>':''}<b>${esc(T.n)}</b><div class="st">${STATD.slice(0,4).map(([k,n])=>`<span>${n}</span><span><i style="width:${Math.min(100,T[k]/.15)}%"></i></span>`).join('')}</div></div>`}).join('');
+function clubs(){accChip();$('vs').innerHTML=[ME,opt.op].map((k,i)=>{const T=TEAMS[k];return`<div class="club" style="background:${i?T.c:mix(T.a,'#24163a',.5)}"><span class="lab">${crestTag(k)}${i?'Opponent':'Level '+level()}</span>${i?'<button class="ar" data-d="-1" id="opp" aria-label="Previous club">&lt;</button>':''}<canvas width="14" height="17" id="c${i}"></canvas>${i?'<button class="ar" data-d="1" id="opn" aria-label="Next club">&gt;</button>':''}<b>${esc(T.n)}</b><div class="st">${STATD.slice(0,4).map(([k,n])=>`<span>${n}</span><span><i style="width:${Math.min(100,T[k]/.15)}%"></i></span>`).join('')}</div></div>`}).join('');
  [ME,opt.op].forEach((k,i)=>mini($('c'+i),kit(TEAMS[k],4)));paint($('vs'));tileT('gor','Changing room',free()>0&&(free()==1?'1 point to spend':free()+' points to spend'));tileT('got','Transfers',+MY.co+' coins');tileT('goa','Career',CR().done?'Finished':'Chapter '+(CR().s+1));$('fan').innerHTML=`<span>Fans</span><div class="bar"><i style="width:${FANS()}%"></i></div><b>${mood(FANS())}</b>`;icons($('menu'))}
 const cyc=(o,d)=>{do o=(o+d+TEAMS.length)%TEAMS.length;while(o==ME);return o};
 $('vs').onclick=e=>{const b=e.target.closest('.ar');if(!b)return;opt.op=cyc(opt.op,+b.dataset.d);save();const id=b.id;clubs();$(id).focus()};
@@ -1004,8 +1022,8 @@ let net={room:null,r:null,code:'',friend:null,m:0,a:null,b:null,seen:0,last:0,of
 const netReady=(async()=>{try{net.room=await window.claude?.use?.('room')||null}catch(e){}if(net.room)try{net.room.onPeers(()=>{if(!$('fr').hidden)lobby()},()=>{net.room=null;lobby()})}catch(e){net.room=null}net.done=true;lobby()})();
 const hex=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?c:d,oneOf=(l,v,d)=>l.some(q=>q[0]==v)?v:d,txt=(v,n,d)=>typeof v=='string'&&v.trim()?v.trim().slice(0,n):d,num=v=>Number.isFinite(+v)?+v:0;
 // What a friend sends is checked field by field before the game uses it
-function clean(t){t=t&&typeof t=='object'?t:{};const F=(k,l,d)=>oneOf(l,t[k],d);const k2=Array.isArray(t.kt?.k)?t.kt.k:[];return{n:txt(t.n,16,'Friend'),c:'#2747b0',...fitClean(t),kt:{w:oneOf([['auto'],[0],[1],[2]],t.kt?.w,'auto'),s:0,k:[null,...[1,2].map(i=>k2[i]?fitClean(k2[i]):null)]},...(t.cs&&SHAPES[t.cs]?{cs:t.cs,cy:SYM[t.cy]?t.cy:'star',c1:hex(t.c1,'#ffffff'),c2:hex(t.c2,'#24163a')}:{}),cel:F('cel',CEL,'jump'),fx:F('fx',FXN,'confetti'),ball:F('ball',BALL,'classic'),tr:F('tr',TRAIL,'fire'),form:F('form',FORMN,'diamond'),st:{n:txt(t.st?.n,16,'Retro Soccer'),g:oneOf(GRASS,t.st?.g,'green'),m:oneOf(MOW,t.st?.m,'stripes')},q:[0,1,2,3,4].map(i=>txt(t.q?.[i],10,'Player')),no:[0,1,2,3,4].map(i=>cl(num(t.no?.[i])|0,1,99)),pl:[0,1,2,3,4].map(i=>{const q=t.pl?.[i]||{};return{hs:oneOf(HS,q.hs,'short'),hat:oneOf(HATS,q.hat,'none'),fc:oneOf(FACE,q.fc,'none'),ex:oneOf(EXT,q.ex,'none'),hc:hex(q.hc,'#3a2218'),sk:hex(q.sk,'#f6c79b')}})}}
-const mineOut=()=>(homeAgain(),{...fitOut(MY),...Object.fromEntries('n cel fx ball tr q no pl form st cs cy c1 c2'.split(' ').map(k=>[k,MY[k]])),kt:{w:MY.kt.w,k:[null,fitOut(MY.kt.k[1]),fitOut(MY.kt.k[2])]}});
+function clean(t){t=t&&typeof t=='object'?t:{};const F=(k,l,d)=>oneOf(l,t[k],d);const k2=Array.isArray(t.kt?.k)?t.kt.k:[];return{u:userOk(t.u),n:txt(t.n,16,'Friend'),c:'#2747b0',...fitClean(t),kt:{w:oneOf([['auto'],[0],[1],[2]],t.kt?.w,'auto'),s:0,k:[null,...[1,2].map(i=>k2[i]?fitClean(k2[i]):null)]},...(t.cs&&SHAPES[t.cs]?{cs:t.cs,cy:SYM[t.cy]?t.cy:'star',c1:hex(t.c1,'#ffffff'),c2:hex(t.c2,'#24163a')}:{}),cel:F('cel',CEL,'jump'),fx:F('fx',FXN,'confetti'),ball:F('ball',BALL,'classic'),tr:F('tr',TRAIL,'fire'),form:F('form',FORMN,'diamond'),st:{n:txt(t.st?.n,16,'Retro Soccer'),g:oneOf(GRASS,t.st?.g,'green'),m:oneOf(MOW,t.st?.m,'stripes')},q:[0,1,2,3,4].map(i=>txt(t.q?.[i],10,'Player')),no:[0,1,2,3,4].map(i=>cl(num(t.no?.[i])|0,1,99)),pl:[0,1,2,3,4].map(i=>{const q=t.pl?.[i]||{};return{hs:oneOf(HS,q.hs,'short'),hat:oneOf(HATS,q.hat,'none'),fc:oneOf(FACE,q.fc,'none'),ex:oneOf(EXT,q.ex,'none'),hc:hex(q.hc,'#3a2218'),sk:hex(q.sk,'#f6c79b')}})}}
+const mineOut=()=>(homeAgain(),{u:ACC?.u||'',...fitOut(MY),...Object.fromEntries('n cel fx ball tr q no pl form st cs cy c1 c2'.split(' ').map(k=>[k,MY[k]])),kt:{w:MY.kt.w,k:[null,fitOut(MY.kt.k[1]),fitOut(MY.kt.k[2])]}});
 function lobby(){const s=$('frs');if(!s)return;const t=document.body.classList.contains('touch');$('fl1').textContent=t?'This needs a keyboard, so open the game on a computer.':'One keyboard, two players. '+(fco?'Both of you play for '+MY.n+' against '+TEAMS[opt.op].n:MY.n+' plays '+(opt.p2||TEAMS[opt.op].n))+'.';$('fgo').hidden=t;
  $('fkeys').innerHTML=t?'':[0,1].map(i=>`<div><b>${fco?'Player '+(i+1):i?esc(opt.p2||TEAMS[opt.op].n):esc(MY.n)}</b>${['up','left','down','right'].map(a=>cap(opt.two[i][a])).join('')} run<br>${cap(opt.two[i].pass)} pass ${cap(opt.two[i].shoot)} shoot ${cap(opt.two[i].skill)} skill</div>`).join('');
  const on=!!net.room;$('fon').hidden=!on;s.textContent=on?net.code&&net.host?'Waiting for your friend. They open this game, choose Play a friend and type the code:':net.code?'Joining '+net.code+'...':'You both need the game open at the same time.':net.done?'This page can only do two players on one keyboard. To play online, you both open the game on claude.ai and sign in.':'Connecting...';
@@ -1135,7 +1153,7 @@ function icons(root){root.querySelectorAll('canvas[data-ic]').forEach(c=>{const 
 
 /* ---------- The line-up card before a match ---------- */
 let introT=0;
-function intro(){const E=$('intro');introT=2.1;E.innerHTML=[0,1].map(t=>{const T=MT[t];return`<div style="background:${mix(T.a,'#24163a',lum(T.a)>150?.66:.42)}"><canvas width="15" height="16" class="crs"></canvas><b>${esc(T.n)}</b><canvas class="lin"></canvas><span>${ST?t?ST.crew!=null?'Tour crew '+(ST.crew+1)+' of 6':'First to five':CAGE[ST.k].n:fmOn()&&!foe?t?fmTag():FF[FM.f][0]:MO?t?MO.m.go=='pens'?'Shoot-out':'Minute '+MO.m.at+', '+MO.m.sc.join(' - '):MO.m.n:SV&&!foe?t?'First to two goals':'Survival, round '+SV.n:DY?DY.l[t][0]:t&&foe?foe.tag:t?'':cm?GOALT[cm.g[0]](cm.g[1]):cup?cupStage():T.st&&!foe?esc(T.st.n):''}</span></div>`}).join('')+'<i>VS</i>';E.hidden=false;[...E.querySelectorAll('.crs')].forEach((c,t)=>crest(c,MT[t]));E.classList.toggle('flat',!gfx());introHd()}
+function intro(){const E=$('intro');introT=2.1;E.innerHTML=[0,1].map(t=>{const T=MT[t];return`<div style="background:${mix(T.a,'#24163a',lum(T.a)>150?.66:.42)}"><canvas width="15" height="16" class="crs"></canvas><b>${esc(T.n)}</b>${(vs=='host'||vs=='guest')&&T.u?`<em class="un">${esc(T.u)}</em>`:''}<canvas class="lin"></canvas><span>${ST?t?ST.crew!=null?'Tour crew '+(ST.crew+1)+' of 6':'First to five':CAGE[ST.k].n:fmOn()&&!foe?t?fmTag():FF[FM.f][0]:MO?t?MO.m.go=='pens'?'Shoot-out':'Minute '+MO.m.at+', '+MO.m.sc.join(' - '):MO.m.n:SV&&!foe?t?'First to two goals':'Survival, round '+SV.n:DY?DY.l[t][0]:t&&foe?foe.tag:t?'':cm?GOALT[cm.g[0]](cm.g[1]):cup?cupStage():T.st&&!foe?esc(T.st.n):''}</span></div>`}).join('')+'<i>VS</i>';E.hidden=false;[...E.querySelectorAll('.crs')].forEach((c,t)=>crest(c,MT[t]));E.classList.toggle('flat',!gfx());introHd()}
 let clapT=9;function claps(dt){if(quiet()||paused||FANS()<50||phase!='play')return;clapT-=dt;if(clapT<=0){clapT=rnd(22,13);[0,.42,.84,1.05,1.26,1.68,1.89,2.1,2.31].forEach(a=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),q=ac.createGain(),n=ac.currentTime+a;s.buffer=nb;f.type='bandpass';f.frequency.value=1300;q.gain.setValueAtTime(.07,n);q.gain.exponentialRampToValueAtTime(.0005,n+.09);s.connect(f).connect(q).connect(ac.destination);s.start(n,rnd());s.stop(n+.1)})}}
 
 /* ---------- Street soccer: small cages, walls in play, first to five ---------- */
@@ -1982,6 +2000,88 @@ function goldHd(){if(goldHd.c)return goldHd.c;const c=mk(96,96),q=c.getContext('
  for(let y=-20;y<=20;y++)for(let x=-20;x<=20;x++){const d=hyp(x,y);if(d>20.3)continue;const l=.66-(x+y)/62-(d>18?.16:0),land=vnz(x*.13+4,y*.14+9)>.53;put3(48+x,25+y,l+(land?.13:-.1))}
  for(const k of S.keys()){const[x,y]=k.split(',').map(Number);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2],[1,1],[-1,-1],[1,-1],[-1,1]])if(!S.has((x+a)+','+(y+b))){q.fillStyle=DARKC;q.fillRect(x+a,y+b,1,1)}}for(const[k,l]of S){const[x,y]=k.split(',').map(Number);P2(x,y,l)}
  q.fillStyle=DARKC;q.fillRect(28,76,40,18);for(let i=0;i<3;i++)for(let x=30;x<66;x++){const l=.8-(x-30)/60;q.fillStyle=i==1?mix(DARKC,'#3fae6a',l):G[cl(Math.round(l*5),0,5)];q.fillRect(x,78+i*5,1,i==2?4:5)}q.fillStyle='#ffffff';q.fillRect(36,14,3,6);q.fillRect(35,16,5,2);return goldHd.c=c}
+/* ---------- Log in ---------- */
+const BADU='shpx shx fuvg ovgpu avtt snttbg chffl cbea uvgyre anmv cravf intvan juber fyhg phag nffubyr qvyqb encvfg phz. nff. frk. qvpx. pbpx. snt. encr. xxx. nany. gvgf. nqzva. bjare. zbqrengbe.'.split(' ').map(w=>[w.endsWith('.'),w.replace('.','').replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97))]);
+const userBad=u=>{const s=u.toLowerCase(),t=s.replace(/_/g,'').replace(/0/g,'o').replace(/[1!]/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t'),w=s.split(/[_\d]+/);return BADU.some(([ex,b])=>ex?t==b||w.includes(b):t.includes(b))};
+const userNo=u=>u.length<3?'Use at least 3 letters.':u.length>12?'Use 12 letters or less.':!/^[a-z]/i.test(u)?'Start with a letter.':!/^\w+$/.test(u)?'Use only letters, numbers and _ (no spaces).':userBad(u)?'Pick a different username.':'';
+const userOk=u=>typeof u=='string'&&!userNo(u)?u:'';
+const accHash=async(t,s)=>{const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(s),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const accRnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join(''),accCan=!!globalThis.crypto?.subtle;
+const accPeek=a=>{try{return JSON.parse(localStorage.getItem('retrosoccer-team'+accSfx(a.id)))||{}}catch(e){return{}}};
+async function accLock(a,p){ // gives a password and a rescue code. Only scrambled copies are kept
+  const s=accRnd(16),d=[...crypto.getRandomValues(new Uint32Array(2))].map(x=>String(x%10000).padStart(4,'0')),r=d.join('-');
+  a.s=s;a.h=await accHash(p,s);a.r=await accHash(d.join(''),s);return r}
+const accPut=a=>{const o=accRead(),i=o.l.findIndex(q=>q.id==a.id);if(i<0)o.l.push(a);else o.l[i]=a;return accWrite(o)};
+function accGo(id){const o=accRead();o.me=id;if(!accWrite(o))return accSay('This browser is not letting the game save.');accHop=true;
+  $('accv').innerHTML='<h2>One moment</h2><p class="hint">Getting the game ready. If nothing happens, refresh the page.</p>';setTimeout(()=>location.reload(),60)}
+const accSay=(t,good)=>{const e=$('accm');if(e){e.textContent=t;e.classList.toggle('ok',!!good)}};
+function accChip(){const b=$('accb');b.hidden=!ACC;if(!ACC)return;$('accn').textContent=ACC.u;b.setAttribute('aria-label','Your player: '+ACC.u);const c=b.querySelector('canvas');if(c.isConnected)crest(c,MY)}
+
+/* Moving a player to another device: the save squeezed into one piece of text */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')};
+const accSum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+async function squeeze(u,S,max){const r=new Blob([u]).stream().pipeThrough(S).getReader(),l=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>max){r.cancel();throw 0}l.push(value)}const o=new Uint8Array(n);n=0;for(const q of l){o.set(q,n);n+=q.length}return o}
+async function accPack(){const o={u:ACC.u},g=k=>{try{return JSON.parse(LS.get(k))}catch(e){return null}};saveMy();save();o.t=g('retrosoccer-team');o.o=g('toepunt');o.c=g('retrosoccer-cup');o.s=g('retrosoccer-season');if(o.o){delete o.o.ru;delete o.o.opp}
+  const s=b64(await squeeze(new TextEncoder().encode(JSON.stringify(o)),new CompressionStream('deflate-raw'),4e6));return'TOE1.'+s+'.'+accSum(s)}
+// A code can come from anyone, so only plain values get through and nothing that could turn into page code
+function tidy(v,d=0){if(typeof v=='number')return Number.isFinite(v)?v:0;if(typeof v=='boolean'||v===null)return v;if(typeof v=='string')return v.slice(0,900).replace(/[<>"`\\]/g,'').replace(/'/g,'\u2019').replace(/&/g,'+').replace(/url\s*\(/gi,'');
+  if(d>7)return null;if(Array.isArray(v))return v.slice(0,500).map(q=>tidy(q,d+1));if(v&&typeof v=='object'){const o={};for(const k of Object.keys(v).slice(0,500))if(/^[\w:. -]{1,32}$/.test(k)&&!/^(__proto__|constructor|prototype)$/.test(k))o[k]=tidy(v[k],d+1);return o}return null}
+const kindOf=v=>Array.isArray(v)?'a':v===null?'n':typeof v,obj=v=>v&&kindOf(v)=='object'?v:null;
+async function accOpenCode(s){s=String(s).replace(/\s/g,'');const m=/^TOE1\.([\w-]{20,120000})\.(\w+)$/.exec(s);if(!m)return[null,'That does not look like a player code. Copy all of it, from TOE1 to the end.'];if(accSum(m[1])!=m[2])return[null,'Part of the code is missing. Copy all of it again.'];
+  try{const u=Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),o=tidy(JSON.parse(new TextDecoder().decode(await squeeze(u,new DecompressionStream('deflate-raw'),6e5)))),t=obj(o?.t);if(!t)throw 0;
+    for(const k in MY0)if(k in t&&kindOf(t[k])!=kindOf(MY0[k]))delete t[k];const f=fitClean(t);for(const k in f)if(t[k]!=null&&k!='art')t[k]=f[k];if(t.art!=null)t.art=f.art;
+    const p=obj(o.o)||{};for(const k in p)if(k in opt&&opt[k]!=null&&kindOf(p[k])!=kindOf(opt[k]))delete p[k];delete p.ru;delete p.opp;
+    return[{u:userOk(o.u),t,o:p,c:cupOk(o.c),s:cupOk(o.s)}]}catch(e){return[null,'This code does not work. Make a new one on your other device.']}}
+
+const cupOk=c=>obj(c)&&(c.kind=='league'?Array.isArray(c.clubs)&&c.clubs.length>3&&Number.isInteger(c.md):['world','ko'].includes(c.kind)&&Array.isArray(c.rounds)&&(c.ko?c.rounds.length>0&&c.rounds.every(Array.isArray):Array.isArray(c.groups)&&c.groups.length>3&&c.groups.every(Array.isArray)&&Number.isInteger(c.md)))?c:null;
+let accV='',accP=null,accPick=null;
+const accField=(id,l,x='')=>`<label class="t" for="${id}">${l}</label><input id="${id}" class="tx" autocapitalize="none" spellcheck="false" ${x}>`;
+const accPass=(id,l,ac)=>accField(id,l,`type="password" maxlength="40" autocomplete="${ac}"`);
+const ACV={
+ new(){const old=!accP&&!accRead().l.some(a=>a.id=='a0')&&MY.xp>0;return`<h2>Choose your username</h2><p class="hint">${accP?'Your team from the other device is ready. Pick the username to keep it under.':old?`Your level ${level()} team is safe. It will be kept under your username.`:'It keeps your team, level and trophies together.'}</p>
+  <form data-f="new">${accField('accu','Username','maxlength="12" autocomplete="username" placeholder="Like GoalKing7"')}${accCan?accPass('accp','Password (you can skip this)','new-password'):''}<p class="hint">Do not use your real name, or a password from another site.</p><p id="accm" role="alert"></p><button class="big2">Start playing</button></form>
+  <div class="accl">${accRead().l.length?'<button data-v="log">Log in instead</button>':''}${accP?'':'<button data-v="code">I play on another device</button>'}</div>`},
+ log(){return`<h2>Who is playing?</h2><div class="accs">${accRead().l.map(a=>{const T=accPeek(a);return`<button data-id="${esc(a.id)}"><canvas class="cr" width="15" height="16"></canvas><span><b>${esc(a.u)}</b><i>Level ${1+Math.floor((+T.xp||0)/XP.level)}, ${esc(T.n||'My Team')}</i></span>${a.h?'<em>Password</em>':''}</button>`}).join('')}</div><p id="accm" role="alert"></p>
+  <div class="accl"><button data-v="new">New player</button><button data-v="code">I play on another device</button></div>`},
+ pw(){return`<h2>Hi ${esc(accPick.u)}</h2><form data-f="pw"><input type="text" value="${esc(accPick.u)}" autocomplete="username" hidden>${accPass('accp','Password','current-password')}<p id="accm" role="alert"></p><button class="big2">Log in</button></form><div class="accl"><button data-v="res">I forgot my password</button><button data-v="log">Back</button></div>`},
+ res(){return`<h2>Use your rescue code</h2><p class="hint">You got this 8-number code when you made your password.</p><form data-f="res">${accField('accu','Rescue code','maxlength="12" inputmode="numeric" autocomplete="off" placeholder="0000-0000"')}<p id="accm" role="alert"></p><button class="big2">Log in</button></form><p class="hint">This takes the old password off. You can make a new one after.</p><div class="accl"><button data-v="pw">Back</button></div>`},
+ code(){return`<h2>Bring your player here</h2><p class="hint">On your other device, press your username at the top of the menu, then "Play on another device". Copy the code and paste it here.</p><form data-f="code"><label class="t" for="accc">Player code</label><textarea id="accc" class="tx" rows="4" spellcheck="false" autocomplete="off"></textarea><p id="accm" role="alert"></p><button class="big2">Bring my player</button></form><div class="accl"><button data-v="${accRead().l.length?'log':'new'}">Back</button></div>`},
+ me(){const n=REC();return`<h2>${esc(ACC.u)}</h2><div class="accme"><canvas class="cr" width="15" height="16"></canvas><p><b>${esc(MY.n)}</b><span>Level ${level()}. ${n.w} ${n.w==1?'win':'wins'} from ${n.p} ${n.p==1?'match':'matches'}.</span><span>Playing since ${new Date(ACC.t||Date.now()).toLocaleDateString()}</span></p></div><p id="accm" role="status"></p>
+  <div class="accl col"><button data-v="name">Change username</button>${accCan?`<button data-v="pass">${ACC.h?'Change password':'Add a password'}</button>`:''}${globalThis.CompressionStream?'<button data-v="move">Play on another device</button>':''}<button data-v="bye">Delete this player</button><button data-v="exit" class="wd">Log out or switch player</button></div><div class="go"><button class="m" id="accx">Done</button></div>`},
+ name(){return`<h2>Change username</h2><form data-f="name">${accField('accu','New username',`maxlength="12" autocomplete="off" value="${esc(ACC.u)}"`)}<p id="accm" role="alert"></p><button class="big2">Save</button></form><div class="accl"><button data-v="me">Back</button></div>`},
+ pass(){return`<h2>${ACC.h?'Change password':'Add a password'}</h2><p class="hint">It stops other people on this device from opening your player. Do not use one from another site.</p><form data-f="pass">${ACC.h?accPass('acco','Old password','current-password'):''}${accPass('accp','New password','new-password')}<p id="accm" role="alert"></p><button class="big2">Save</button></form><div class="accl"><button data-v="me">Back</button></div>`},
+ move(){return`<h2>Play on another device</h2><p class="hint">Open the game on the other device, choose "I play on another device" and paste this code. Only share it with yourself: anyone who has it gets a copy of your team.</p><textarea id="accc" class="tx" rows="5" readonly aria-label="Your player code">Making your code...</textarea><p id="accm" role="status"></p><button class="big2" data-v="copy">Copy the code</button><p class="hint">It is a copy of your player as it is now. Wins on one device do not show up on the other until you move it again.</p><div class="accl"><button data-v="me">Back</button></div>`},
+ bye(){return`<h2>Delete ${esc(ACC.u)}?</h2><p class="hint">The team, level, trophies and cups of this player will be gone for good.</p><p id="accm" role="alert"></p><button class="big2" data-v="me">Keep my player</button><div class="accl"><button data-v="gone">Delete for good</button></div>`},
+ rec(){return`<h2>Write this down</h2><p class="hint">This is your rescue code. It gets you back in if you forget your password. You only see it once.</p><div class="accr">${accPick}</div><button class="big2" data-v="done">I wrote it down</button>`}};
+function accShow(v){accV=v;$('accv').innerHTML=ACV[v]();$('acc').hidden=false;$('menu').inert=true;$('acc').scrollTop=0;
+  $('accv').querySelectorAll('.accs button').forEach(b=>{const a=accRead().l.find(q=>q.id==b.dataset.id);try{crest(b.querySelector('canvas'),{...MY0,...accPeek(a)})}catch(e){}});const c=$('accv').querySelector('.accme canvas');if(c)crest(c,MY);
+  if(v=='move')accPack().then(s=>{if(accV=='move')$('accc').value=s},()=>accSay('This browser cannot make a code.'));
+  if(!document.body.classList.contains('touch'))$('accv').querySelector('input:not([hidden]),textarea:not([readonly]),.accs button')?.focus()}
+const accHide=()=>{if(!ACC||accV=='rec')return;$('acc').hidden=true;$('menu').inert=false;accChip()};
+async function accMake(u,p){const o=accRead(),free0=!o.l.some(a=>a.id=='a0');let old=false;try{old=!!localStorage.getItem('retrosoccer-team')}catch(e){}
+  const id=free0&&!(accP&&old)?'a0':accRnd(8),a={id,u,t:Date.now()};let r='';if(p)r=await accLock(a,p);
+  const here=id=='a0'&&!accP;if(accP){const S=accSfx(id);try{for(const[k,v]of[['retrosoccer-team',accP.t],['toepunt',accP.o],['retrosoccer-cup',accP.c],['retrosoccer-season',accP.s]])if(v)localStorage.setItem(k+S,JSON.stringify(v))}catch(e){return accSay('There is no room left to save on this device.')}accP=null}
+  const ok=accPut(a);if(here||!ok){ACC=a;SFX=accSfx(id);const q=accRead();q.me=id;accWrite(q);saveMy();save();clubs();if(r){accPick=r;accShow('rec')}else accHide()}
+  else if(r){accPick=r;accNext=id;accShow('rec')}else accGo(id)}
+let accNext=null,accBusy=false;
+const taken=(u,me)=>accRead().l.some(a=>a.id!=me&&a.u.toLowerCase()==u.toLowerCase());
+const ACF={
+ async new(){const u=$('accu').value.trim(),p=$('accp')?.value||'',n=userNo(u)||(taken(u)?'Someone on this device already has that username.':'')||(p&&p.length<4?'Make the password at least 4 long, or leave it empty.':'');if(n){accSay(n);return}await accMake(u,p)},
+ async pw(){if(await accHash($('accp').value,accPick.s)==accPick.h)accGo(accPick.id);else{accSay('That is not the password.');$('accp').select()}},
+ async res(){if(await accHash($('accu').value.replace(/\D/g,''),accPick.s)==accPick.r){const a={...accPick};delete a.s;delete a.h;delete a.r;accPut(a);accGo(a.id)}else accSay('That is not the rescue code.')},
+ async code(){const[o,n]=await accOpenCode($('accc').value);if(!o)return accSay(n);accP=o;accShow('new');if(o.u&&!taken(o.u))$('accu').value=o.u},
+ async name(){const u=$('accu').value.trim(),n=userNo(u)||(taken(u,ACC.id)?'Someone on this device already has that username.':'');if(n)return accSay(n);ACC.u=u;accPut(ACC);accShow('me');accSay('Username changed.',1)},
+ async pass(){if(ACC.h&&await accHash($('acco').value,ACC.s)!=ACC.h)return accSay('That is not your old password.');const p=$('accp').value;if(p.length<4)return accSay('Make it at least 4 long.');accPick=await accLock(ACC,p);accPut(ACC);accShow('rec')}};
+$('accv').onsubmit=async e=>{e.preventDefault();if(accBusy)return;const f=e.target.dataset.f,b=e.target.querySelector('.big2');accBusy=true;if(b)b.disabled=true;accSay('');try{await ACF[f]()}catch(x){accSay('Something went wrong. Try again.')}accBusy=false;if(b)b.disabled=false};
+$('accv').onclick=async e=>{const b=e.target.closest('button');if(!b||accBusy)return;if(b.id=='accx')return accHide();const{v,id}=b.dataset;
+  if(id){const a=accRead().l.find(q=>q.id==id);if(!a)return accShow('log');accPick=a;return a.h?accCan?accShow('pw'):accSay('This browser cannot check passwords.'):accGo(a.id)}
+  if(v=='exit'){saveMy();save();accGo(null)}else if(v=='done'){if(accNext)accGo(accNext);else{accV='';accHide()}}
+  else if(v=='gone'){const o=accRead(),S=SFX;o.l=o.l.filter(a=>a.id!=ACC.id);o.me=null;if(!accWrite(o))return accSay('That did not work.');accHop=true;try{for(const k of SAVES)localStorage.removeItem(k+S)}catch(x){}accGo(null)}
+  else if(v=='copy'){const t=$('accc');t.focus();t.select();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(x){try{ok=document.execCommand('copy')}catch(y){}}accSay(ok?'Copied. Now paste it on your other device.':'Press and hold the code to copy it.',ok)}
+  else if(v){if(v=='log')accP=null;accShow(v)}};
+$('accb').onclick=()=>accShow('me');
+setTimeout(()=>{accChip();if(!ACC)accShow(accRead().l.length?'log':'new')},0);
+
 /* ---------- Street Tour ---------- */
 const crewT=(n,s,a,b,p,pat,q,look,k,tip,stats)=>({...bossT('crew',n,s,a,b,p,pat,q,look,{n,g:'green',m:'stripes'},0,'','',tip,stats),at:k,cel:'dance',cs:'round',cy:'bolt'});
 const CREW=[
@@ -2008,7 +2108,7 @@ let gloom=null;function dark(){if(!ST||ST.k!='haunt'||phase=='goal')return;const
 
 /* ---------- Highlights: goals are kept as movements, not video, so they are small ---------- */
 let clips=[],film2=null,fi=0;
-const saved=()=>{try{const l=JSON.parse(localStorage.getItem('toepunt-clips'));return Array.isArray(l)?l:[]}catch(e){return[]}},store=l=>{try{localStorage.setItem('toepunt-clips',JSON.stringify(l));return true}catch(e){return false}};
+const saved=()=>{try{const l=JSON.parse(LS.get('toepunt-clips'));return Array.isArray(l)?l:[]}catch(e){return[]}},store=l=>{try{LS.set('toepunt-clips',JSON.stringify(l));return true}catch(e){return false}};
 const slim=T=>Object.fromEntries('n s a b p c so bt gkc pat neck slv shs sok d3 nc ns sp art cel ball tr q no pl st fx cs cy c1 c2 pw'.split(' ').filter(k=>T[k]!=null&&(k!='art'||T.pat=='own')).map(k=>[k,T[k]]));
 function keep(){if(vs=='guest'||TR||demo||film.length<30)return;const q=goals[goals.length-1];if(!q)return;const r=Math.round;clips.push({id:Date.now()+''+(rnd(1e4)|0),n:q.n,m:q.m,t:q.t,s:score.join(' - '),T:MT.map(slim),k:ST?ST.k:'',wx,gh:GH,big:foe&&foe.pw=='giant'?1:0,f:film.filter((_,i)=>i%2==0).slice(-90).map(f=>[f.p.map(p=>[r(p[0]),r(p[1]),r(p[2]*10),r(p[3]*10),r(p[4]*10)%400,(p[5]>0?1:0)|(p[6]>.12?2:0)|(p[7]>0?4:0)|(p[9]>0?8:0),p[10]|0,p[8]|0]),[r(f.b[0]*2),r(f.b[1]*2),r(f.b[2]*2),r(f.b[3]*10),f.b[4]?1:0]])});clips=clips.slice(-8)}
 function theatre(msg=''){const S=saved(),card=(q,i,s)=>`<div class="bc hl"><canvas width="28" height="34" data-h="${s?'s':'m'}${i}"></canvas><div><b>${esc(q.n)}</b><span>${esc(q.m)} for ${esc(q.T[q.t].n)}</span><p>v ${esc(q.T[1-q.t].n)}, score ${esc(q.s)}${q.k&&CAGE[q.k]?', '+CAGE[q.k].n:''}</p></div><div class="hb"><button id="hw${s?'s':'m'}${i}" data-w="${s?'s':'m'}${i}">Watch</button>${s?`<button id="hd${i}" data-d="${i}">Delete</button>`:`<button id="hs${i}" data-s="${i}" ${S.some(z=>z.id==q.id)?'disabled':''}>${S.some(z=>z.id==q.id)?'Saved':'Save'}</button>`}</div></div>`;
@@ -2051,8 +2151,8 @@ function pollPads(){let g=[];try{g=[...navigator.getGamepads()].filter(p=>p&&p.c
 const OWN={s:'2263ab665d401ce6b6d742f7',h:'3905e2c493e4ac84c35104d6326aa157544d0d9b144f2e76ef1602f79f7f2cd2'};
 async function ownHash(t){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(t.toLowerCase().replace(/[^a-z]/g,'')),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(OWN.s),iterations:400000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const crown=()=>{boss=true;$('goe').hidden=false;if(paused&&!net.r)$('pe').hidden=false;$('own').hidden=true};
-$('own').onsubmit=async e=>{e.preventDefault();const b=$('ownb'),v=$('owni').value;b.disabled=true;$('ownm').textContent='Checking...';try{if(await ownHash(v)==OWN.h){try{localStorage.setItem('toepunt-owner',OWN.h)}catch(x){}$('owni').value='';crown();$('ownm').textContent=''}else $('ownm').textContent='That is not the owner code.'}catch(x){$('ownm').textContent='This browser cannot check the code.'}b.disabled=false};
-try{if(localStorage.getItem('toepunt-owner')==OWN.h)setTimeout(crown,0)}catch(e){}
+$('own').onsubmit=async e=>{e.preventDefault();const b=$('ownb'),v=$('owni').value;b.disabled=true;$('ownm').textContent='Checking...';try{if(await ownHash(v)==OWN.h){try{LS.set('toepunt-owner',OWN.h)}catch(x){}$('owni').value='';crown();$('ownm').textContent=''}else $('ownm').textContent='That is not the owner code.'}catch(x){$('ownm').textContent='This browser cannot check the code.'}b.disabled=false};
+try{if(LS.get('toepunt-owner')==OWN.h)setTimeout(crown,0)}catch(e){}
 
 
 /* ---------- Menu music ---------- */
@@ -2086,9 +2186,9 @@ $('cc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{a,t}=b
  if(a=='mk')market(false,true);else if(a=='gro'){MY.bo=MY.bo.map((b,i)=>{b={...b};for(let j=0;j<2&&tot(b)<TOPB;j++){const l=(i?['v','k','m','t','d']:['g']).filter(k=>(b[k]||0)<5);if(l.length){const k=any(l);b[k]=(b[k]||0)+1}}return b})}else if(a=='max'||a=='norm')for(const[k]of STATS)a=='max'?setMy(k,15):setMy(k,4);else if(a=='prev'||a=='next'){opt.op=cyc(opt.op,a=='next'?1:-1);save()}else if(a=='weak')all(2);else if(a=='strong')all(9);else if(a=='reset')all();else if(a=='rules0'){opt.ru={...RU0};save();physics()}
  else if(a=='sc+'||a=='sc-'){const n=score[t]+(a=='sc+'?1:-1);if(n>=0){score[t]=n;if(a=='sc-'){const i=goals.findLastIndex(q=>q.t==t);if(i>=0)goals.splice(i,1)}else goals.push({t:+t,m:Math.min(90,1+clock|0)+"'",n:'Magic'});hud()}}
  else if(a=='wx'){wx=+t;physics()}else if(a=='ball'&&phase=='play')take(U[0].act&&!U[0].act.gk?U[0].act:P[4]);else if(a=='fill')crew(0).forEach(u=>u.fm=1);else if(a=='pens'||a=='end'){$('ctl').hidden=true;pause(false);if(a=='pens')penStart();else{if(pens)K.win=0;if(phase=='replay')clearPr();finish()}return}
- else if(a=='tr+'||a=='tr-')REC()[t]=Math.max(0,MY.rec[t]+(a=='tr+'?1:-1));else if(a=='div'){MY.div=+t;if(!(inMatch()&&league()))try{localStorage.removeItem('retrosoccer-season')}catch(e){}}else if(a=='petall')MY.mo=Object.keys(PET);else if(a=='nightall'){MY.bb=Object.fromEntries(BOSS.map(T=>[T.id,1]));MY.nb={...MY.bb}}else if(a=='tourall')MY.tour=6;else if(a=='tour0')MY.tour=0;else if(a=='bossall')MY.bb=Object.fromEntries(BOSS.map(q=>[q.id,1]));else if(a=='cskip'){const C=CR();if(C.s<STORY.length-1){C.s++;C.a=0}}else if(a=='cnew')MY.cr={s:0};else if(a=='badges')MY.bd=Object.fromEntries(BADGES.map(q=>[q[0],1]));else if(a=='chal'){MY.ch=null;challenges()}
+ else if(a=='tr+'||a=='tr-')REC()[t]=Math.max(0,MY.rec[t]+(a=='tr+'?1:-1));else if(a=='div'){MY.div=+t;if(!(inMatch()&&league()))try{LS.del('retrosoccer-season')}catch(e){}}else if(a=='petall')MY.mo=Object.keys(PET);else if(a=='nightall'){MY.bb=Object.fromEntries(BOSS.map(T=>[T.id,1]));MY.nb={...MY.bb}}else if(a=='tourall')MY.tour=6;else if(a=='tour0')MY.tour=0;else if(a=='bossall')MY.bb=Object.fromEntries(BOSS.map(q=>[q.id,1]));else if(a=='cskip'){const C=CR();if(C.s<STORY.length-1){C.s++;C.a=0}}else if(a=='cnew')MY.cr={s:0};else if(a=='badges')MY.bd=Object.fromEntries(BADGES.map(q=>[q[0],1]));else if(a=='chal'){MY.ch=null;challenges()}
  else if(a=='final'){$('ctl').hidden=true;vs=null;co=false;newCup('world');while(!cup.ko||round().length>1)cupResult(3,0,0);saveCup();return cupScreen()}
- else if(a=='wipe'){if(!sure)sure=1;else{sure=0;for(const[k]of STATS)MY[k]=4;MY.xp=MY.gift=0;MY.rec=null;MY.bd={};MY.ch=null;MY.div=3;MY.co=120;MY.fans=50;MY.bb={};MY.cr={s:0};MY.tn={};MY.bn=[];MY.bo=[{},{},{},{},{}];MY.gx=[0,0,0,0,0];MY.sw={};MY.nb={};MY.sv=0;MY.tw={};MY.bm={};MY.dy=0;MY.dyn=0;MY.gl=null;MY.as=null;MY.ps=null;MY.h2=[];MY.mo=['dog'];MY.mc='';MY.tour=0;MY.pups=0;MY.mk=null;try{localStorage.removeItem('retrosoccer-cup');localStorage.removeItem('retrosoccer-season')}catch(e){}}}
+ else if(a=='wipe'){if(!sure)sure=1;else{sure=0;for(const[k]of STATS)MY[k]=4;MY.xp=MY.gift=0;MY.rec=null;MY.bd={};MY.ch=null;MY.div=3;MY.co=120;MY.fans=50;MY.bb={};MY.cr={s:0};MY.tn={};MY.bn=[];MY.bo=[{},{},{},{},{}];MY.gx=[0,0,0,0,0];MY.sw={};MY.nb={};MY.sv=0;MY.tw={};MY.bm={};MY.dy=0;MY.dyn=0;MY.gl=null;MY.as=null;MY.ps=null;MY.h2=[];MY.mo=['dog'];MY.mc='';MY.tour=0;MY.pups=0;MY.mk=null;try{LS.del('retrosoccer-cup');LS.del('retrosoccer-season')}catch(e){}}}
  saveMy();ctl();$(id)?.focus()};
 $('goe').onclick=$('pe').onclick=()=>{if(!boss)return;if(!demo&&!vs&&!cup&&!foe&&!cm&&!TR)opt.op=tm[1];sure=0;ctab=inMatch()?'match':'team';ctl();$('ctl').hidden=false;$('ctl').scrollTop=0};
 $('cd').onclick=()=>{$('ctl').hidden=true;if(demo)menu()};
@@ -2130,7 +2230,7 @@ $('menu').addEventListener('pointerdown',sndOn);document.addEventListener('click
 let waiting=null;
 addEventListener('keydown',e=>{if(!waiting)return;e.preventDefault();e.stopImmediatePropagation();const[a,i]=waiting;waiting=null;
  if(e.code&&e.code!='Escape'){const S=setOf();for(const q of kset<0?[S]:opt.two)for(const k in q)q[k]=q[k].map(c=>c==e.code?'':c);S[a][i]=e.code;save()}keyRows();$('k_'+a+i).focus()},true);
-addEventListener('keydown',e=>{if(e.code=='Escape'){for(const[i,b]of[['kuo','kux'],['room','rd'],['set','sd'],['ctl','cd'],['fr','fx'],['vero','verx'],['storyo','stx'],['bosso','bossx'],['traino','trx'],['streeto','strx'],['makero','mkx'],['hlo','hlx'],['rpo','rpx'],['xo','xox']])if(!$(i).hidden){$(b).click();return}}
+addEventListener('keydown',e=>{if(e.code=='Escape'){for(const[i,b]of[['acc','accx'],['kuo','kux'],['room','rd'],['set','sd'],['ctl','cd'],['fr','fx'],['vero','verx'],['storyo','stx'],['bosso','bossx'],['traino','trx'],['streeto','strx'],['makero','mkx'],['hlo','hlx'],['rpo','rpx'],['xo','xox']])if(!$(i).hidden){$(b)?.click();return}}
  if(demo||over||!$('set').hidden||!$('ctl').hidden||e.metaKey||e.ctrlKey)return;if(e.target.tagName=='INPUT')return;const lo=vs=='local',du=lo?[0,1].find(t=>actOf(e.code,opt.two[t])):undefined,a=du!=null?actOf(e.code,opt.two[du]):lo&&actOf(e.code)!='pause'?undefined:actOf(e.code);if(a=='pause'||e.code=='Escape'){if(!e.repeat)pause();e.preventDefault();return}if(paused)return;if(phase=='film'){e.preventDefault();if(!e.repeat)unroll();return}if(phase=='replay'&&!e.repeat)skip=true;
  if(a)e.preventDefault();if(e.repeat)return;if(!a){if(e.code=='KeyM')$('bm').click();return}
  if(!(mode=='mouse'&&a=='skill')){mode='keys';if(lo)U[du].pad=false}else ms.k=1;sndOn();keys[e.code]=true;const u=lo?U[du]:me();if(u&&(a=='pass'||a=='shoot'||a=='skill'))u.pr[a]=true});
